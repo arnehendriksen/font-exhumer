@@ -17,7 +17,7 @@ help: ## Show this help
 $(PYTHON): requirements.txt
 	python3 -m venv $(VENV)
 	$(PIP) install --upgrade pip
-	$(PIP) install -r requirements.txt
+	$(PIP) install -e .
 	touch $(PYTHON)
 
 .PHONY: env/setup
@@ -32,7 +32,7 @@ env/clean: ## Remove the venv
 .PHONY: fonts/download
 fonts/download: $(PYTHON) ## Download the fonts a page loads + build specimen.html, e.g. make fonts/download URL=https://example.com
 	@test -n "$(URL)" || { echo "Usage: make fonts/download URL=https://example.com"; exit 1; }
-	$(PYTHON) font-exhumer.py "$(URL)"
+	$(VENV)/bin/font-exhumer "$(URL)"
 
 ##@ Data
 

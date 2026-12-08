@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""font-exhumer — download the fonts a web page loads, and generate a specimen.
+"""font-exhumer — Unearth fonts from any website.
 
-Usage: .venv/bin/python font-exhumer.py <url>
+Usage: font-exhumer <url>
 
-Setup once:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+Setup once:  pipx install git+https://github.com/arnehendriksen/font-exhumer.git
 
 Fetches the page and its linked stylesheets (following @import), extracts every
 font URL it can find in @font-face rules and <link rel="preload" as="font"> tags,
@@ -911,8 +911,11 @@ def download_all(mapping, ranges, out_dir):
 
 
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] in ("-h", "--help"):
+        print("font-exhumer — Unearth fonts from any website.\n\nUsage: font-exhumer <url>")
+        return 0
     if len(sys.argv) != 2:
-        print("Usage: font-exhumer.py <url>", file=sys.stderr)
+        print("Usage: font-exhumer <url>", file=sys.stderr)
         return 1
 
     page_url = sys.argv[1]

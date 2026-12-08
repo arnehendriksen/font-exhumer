@@ -1,5 +1,7 @@
 # font-exhumer
 
+**Unearth fonts from any website.**
+
 Download the fonts a web page loads, then generate a specimen and a drop-in
 stylesheet.
 
@@ -33,7 +35,7 @@ different formats stay on disk, and share one specimen section and one
 ## Requirements
 
 - Python 3.8+
-- Dependencies (installed via `make env/setup`): [`fonttools`](https://github.com/fonttools/fonttools)
+- Dependencies (installed via `make env/setup` or `pip install .`): [`fonttools`](https://github.com/fonttools/fonttools)
   and `brotli` (for reading `woff2`).
 
 ## Setup
@@ -42,9 +44,29 @@ different formats stay on disk, and share one specimen section and one
 make env/setup
 ```
 
-This creates a `.venv` and installs the dependencies from `requirements.txt`.
+This creates a `.venv`, installs the dependencies, and registers the `font-exhumer` command inside it.
+
+To install the command globally into your user environment, use [`pipx`](https://pipx.pypa.io/):
+
+```sh
+pipx install git+https://github.com/arnehendriksen/font-exhumer.git
+```
+
+Once installed, `font-exhumer` is available on your `PATH`.
 
 ## Usage
+
+```sh
+font-exhumer https://example.com
+```
+
+With the local virtual environment created by `make env/setup`, run:
+
+```sh
+.venv/bin/font-exhumer https://example.com
+```
+
+Or use the Make target:
 
 ```sh
 make fonts/download URL=https://example.com
@@ -53,7 +75,7 @@ make fonts/download URL=https://example.com
 Output is written to `data/<host>/`, containing the downloaded font files,
 `specimen.html`, and `style.css`.
 
-You can also run the script directly:
+The standalone Python script is also still supported:
 
 ```sh
 .venv/bin/python font-exhumer.py https://example.com
