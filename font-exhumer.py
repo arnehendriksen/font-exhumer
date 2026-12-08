@@ -911,6 +911,9 @@ def download_all(mapping, ranges, out_dir):
 
 
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] in ("-h", "--help"):
+        print("font-exhumer — Unearth fonts from any website.\n\nUsage: font-exhumer <url>")
+        return 0
     if len(sys.argv) != 2:
         print("Usage: font-exhumer <url>", file=sys.stderr)
         return 1
