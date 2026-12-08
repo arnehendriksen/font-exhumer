@@ -32,7 +32,7 @@ env/clean: ## Remove the venv
 .PHONY: fonts/download
 fonts/download: $(PYTHON) ## Download the fonts a page loads + build specimen.html, e.g. make fonts/download URL=https://example.com
 	@test -n "$(URL)" || { echo "Usage: make fonts/download URL=https://example.com"; exit 1; }
-	$(PYTHON) font-forager.py "$(URL)"
+	$(PYTHON) font-exhumer.py "$(URL)"
 
 ##@ Data
 

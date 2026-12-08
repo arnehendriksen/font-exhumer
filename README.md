@@ -1,9 +1,9 @@
-# font-forager
+# font-exhumer
 
 Download the fonts a web page loads, then generate a specimen and a drop-in
 stylesheet.
 
-font-forager fetches a page and its linked stylesheets (following `@import`),
+font-exhumer fetches a page and its linked stylesheets (following `@import`),
 finds every font URL in `@font-face` rules and `<link rel="preload" as="font">`
 tags, and downloads each font into `data/<host>/`. It then:
 
@@ -56,7 +56,7 @@ Output is written to `data/<host>/`, containing the downloaded font files,
 You can also run the script directly:
 
 ```sh
-.venv/bin/python font-forager.py https://example.com
+.venv/bin/python font-exhumer.py https://example.com
 ```
 
 ## Make targets
@@ -81,4 +81,4 @@ each font's license before reusing it in your own project.
 
 ## License
 
-font-forager itself is released under the [MIT License](LICENSE).
+font-exhumer itself is released under the [MIT License](LICENSE).

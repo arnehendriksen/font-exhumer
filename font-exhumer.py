@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""font-forager — download the fonts a web page loads, and generate a specimen.
+"""font-exhumer — download the fonts a web page loads, and generate a specimen.
 
-Usage: .venv/bin/python font-forager.py <url>
+Usage: .venv/bin/python font-exhumer.py <url>
 
 Setup once:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
@@ -912,7 +912,7 @@ def download_all(mapping, ranges, out_dir):
 
 def main():
     if len(sys.argv) != 2:
-        print("Usage: font-forager.py <url>", file=sys.stderr)
+        print("Usage: font-exhumer.py <url>", file=sys.stderr)
         return 1
 
     page_url = sys.argv[1]
