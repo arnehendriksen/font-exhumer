@@ -18,7 +18,4 @@ dependencies = [
 font-exhumer = "font_exhumer:main"
 
 [tool.setuptools]
-py-modules = ["font_exhumer"]
-
-[tool.setuptools.data-files]
-"share/font-exhumer" = ["font-exhumer.py"]
+py-modules = ["font_exhumer", "font-exhumer"]
