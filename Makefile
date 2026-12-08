@@ -29,9 +29,9 @@ env/clean: ## Remove the venv
 
 ##@ Run
 
-.PHONY: fonts/download
-fonts/download: $(PYTHON) ## Download the fonts a page loads + build specimen.html, e.g. make fonts/download URL=https://example.com
-	@test -n "$(URL)" || { echo "Usage: make fonts/download URL=https://example.com"; exit 1; }
+.PHONY: fonts/exhume
+fonts/exhume: $(PYTHON) ## Unearth the fonts a page loads into data/<host>/, e.g. make fonts/exhume URL=https://example.com
+	@test -n "$(URL)" || { echo "Usage: make fonts/exhume URL=https://example.com"; exit 1; }
 	$(VENV)/bin/font-exhumer "$(URL)"
 
 ##@ Data
@@ -42,8 +42,9 @@ data/clean: ## Remove the data/ output directory
 
 # Deprecated aliases, kept so existing habits and scripts keep working.
 # They carry no ## comment, so `make help` lists only the names above.
-.PHONY: setup clean clean-data run
+.PHONY: setup clean clean-data run fonts/download
 setup: env/setup
 clean: env/clean
 clean-data: data/clean
-run: fonts/download
+run: fonts/exhume
+fonts/download: fonts/exhume

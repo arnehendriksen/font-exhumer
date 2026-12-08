@@ -71,7 +71,7 @@ With the local virtual environment created by `make env/setup`, run:
 Or use the Make target:
 
 ```sh
-make fonts/download URL=https://example.com
+make fonts/exhume URL=https://example.com
 ```
 
 Output is written to `data/<host>/`, containing the downloaded font files,
@@ -85,12 +85,14 @@ The standalone Python script is also still supported:
 
 ## Make targets
 
-| Target                       | Description                                              |
-| ---------------------------- | ---------------------------------------------------------|
-| `make env/setup`             | Create the venv and install dependencies                 |
-| `make fonts/download URL=…`  | Download the fonts a page loads + build `specimen.html`  |
-| `make env/clean`             | Remove the venv                                          |
-| `make data/clean`            | Remove the `data/` output directory                      |
+| Target                     | Description                                                                 |
+| -------------------------- | --------------------------------------------------------------------------- |
+| `make env/setup`           | Create the venv and install dependencies                                    |
+| `make fonts/exhume URL=…`  | Unearth the fonts a page loads into `data/<host>/`, with `specimen.html` and `style.css` |
+| `make env/clean`           | Remove the venv                                                             |
+| `make data/clean`          | Remove the `data/` output directory                                         |
+
+`make fonts/download` still works as an alias for `make fonts/exhume`.
 
 ## Limitations
 
