@@ -36,7 +36,7 @@ different formats stay on disk, and share one specimen section and one
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.10+
 - Dependencies (installed via `make env/setup` or `pip install .`): [`fonttools`](https://github.com/fonttools/fonttools)
   and `brotli` (for reading `woff2`).
 
