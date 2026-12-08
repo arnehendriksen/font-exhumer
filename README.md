@@ -1,5 +1,7 @@
 # font-exhumer
 
+![Font Exhumer](.github/social-preview.jpg)
+
 **Unearth fonts from any website.**
 
 Download the fonts a web page loads, then generate a specimen and a drop-in
