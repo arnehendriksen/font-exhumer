@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "font-exhumer"
+version = "0.1.0"
+description = "Unearth fonts from any website."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
+dependencies = [
+    "fonttools>=4.63",
+    "brotli>=1.0",
+]
+
+[project.scripts]
+font-exhumer = "font_exhumer:main"
+
+[tool.setuptools]
+py-modules = ["font_exhumer"]
