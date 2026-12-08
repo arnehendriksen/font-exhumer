@@ -3,9 +3,7 @@
 import importlib.util
 import sys
 from pathlib import Path
-import sysconfig
-
-_SCRIPT = Path(sysconfig.get_path("data")) / "share" / "font-exhumer" / "font-exhumer.py"
+_SCRIPT = Path(__file__).with_name("font-exhumer.py")
 _spec = importlib.util.spec_from_file_location("_font_exhumer_script", _SCRIPT)
 if _spec is None or _spec.loader is None:
     raise ImportError(f"Unable to load {_SCRIPT}")
