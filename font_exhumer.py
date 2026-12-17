@@ -12,5 +12,10 @@ _spec.loader.exec_module(_module)
 main = _module.main
 
 
+def __getattr__(name):
+    """Expose implementation helpers without duplicating the legacy script."""
+    return getattr(_module, name)
+
+
 if __name__ == "__main__":
     sys.exit(main())

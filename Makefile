@@ -1,6 +1,8 @@
 VENV   := .venv
 PYTHON := $(VENV)/bin/python
 PIP    := $(VENV)/bin/pip
+STAMP  := $(VENV)/.installed
+BROWSER_STAMP := $(VENV)/.browser-installed
 
 .DEFAULT_GOAL := help
 
@@ -13,15 +15,26 @@ help: ## Show this help
 
 ##@ Environment
 
-# Create the venv and install deps; re-runs when requirements.txt changes.
-$(PYTHON): requirements.txt
+# Keep environment creation separate from dependency installation. $(PYTHON)
+# is a symlink on most platforms and must not be used as an install stamp.
+$(PYTHON):
 	python3 -m venv $(VENV)
+
+$(STAMP): pyproject.toml requirements.txt | $(PYTHON)
 	$(PIP) install --upgrade pip
 	$(PIP) install -e .
-	touch $(PYTHON)
+	touch $(STAMP)
 
 .PHONY: env/setup
-env/setup: $(PYTHON) ## Create the venv and install dependencies
+env/setup: $(STAMP) ## Create the venv and install dependencies
+
+$(BROWSER_STAMP): $(STAMP) pyproject.toml
+	$(PIP) install -e '.[browser]'
+	touch $(BROWSER_STAMP)
+
+.PHONY: env/setup-browser
+env/setup-browser: $(BROWSER_STAMP) ## Install optional browser mode and Chromium
+	$(VENV)/bin/playwright install chromium
 
 .PHONY: env/clean
 env/clean: ## Remove the venv
@@ -30,7 +43,7 @@ env/clean: ## Remove the venv
 ##@ Run
 
 .PHONY: fonts/exhume
-fonts/exhume: $(PYTHON) ## Unearth the fonts a page loads into data/<host>/, e.g. make fonts/exhume URL=https://example.com
+fonts/exhume: $(STAMP) ## Unearth the fonts a page loads into data/<host>/<page>/, e.g. make fonts/exhume URL=https://example.com
 	@test -n "$(URL)" || { echo "Usage: make fonts/exhume URL=https://example.com"; exit 1; }
 	$(VENV)/bin/font-exhumer "$(URL)"
 
